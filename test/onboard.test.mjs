@@ -11,7 +11,7 @@ import { theoryUnits } from '../scripts/onboard.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const onboard = path.join(here, '..', 'scripts', 'onboard.mjs');
 const gate = path.join(here, '..', 'scripts', 'gate.mjs');
-const example = path.join(here, '..', 'examples', 'linreg-halfway');
+const example = path.join(here, '..', 'examples', 'throw-angle-halfway');
 const run = (script, ...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
 
 function copyExample() {
@@ -46,7 +46,7 @@ test('scan 把示例项目的文件归到正确阶段', () => {
   assert.deepEqual(r.byStage[1], ['papers/links.md']);
   assert.deepEqual(r.byStage[2], ['notes/reading-notes.md']);
   assert.deepEqual(r.byStage[3], ['notes/derivation.md']);
-  assert.deepEqual(r.byStage[4], ['code/linreg_gd.py']);
+  assert.deepEqual(r.byStage[4], ['code/throw.py']);
   assert.deepEqual(r.byStage[5], ['results/run-2026-12-01.txt']);
   assert.deepEqual(r.byStage[6], []);
   assert.equal(r.paths.theory, 'notes/derivation.md');
