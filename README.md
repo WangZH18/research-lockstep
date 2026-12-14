@@ -19,7 +19,9 @@ AI 在推导和写代码上都比初学者快得多。看不懂、跟不上，�
 | 组件 | 作用 |
 | --- | --- |
 | research-lockstep（本仓库） | 科研流程规则、理解闸门、与 vibe-learning 的对接脚本 |
-| vibe-learning 的 fork（计划中） | 可视化讲解页面；在原版基础上加入 Windows 支持和 Codex 后端 |
+| [vibe-learning 的 fork](https://github.com/WangZH18/vibe-learning)（单独的仓库） | 可视化讲解页面；在原版基础上加入 Windows 支持、Codex 后端，以及导入自己的项目和论文（PDF）来讲解、公式按论文样式排版 |
+
+两个仓库分开放：讲解页面保留原作者的提交历史，方便以后把改进提回原版。都做好以后再考虑合成一个；安装脚本（计划中，见 [开发计划](docs/plan.md) W8）会把两个一起装好。
 
 ## 文档
 
