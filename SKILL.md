@@ -58,6 +58,7 @@ description: 懂了再走：带学生做科研的流程 skill。按「文献检�
 ```
 node "$RL/scripts/gate.mjs" status <科研项目目录>            # 各阶段、各单元的理解进度
 node "$RL/scripts/gate.mjs" check  <科研项目目录> <小节号>   # 写代码前的闸门检查
+node "$RL/scripts/init.mjs" <科研项目目录> --name <名> --idea "<方向>" --vl-home <学习记录目录>   # 新项目骨架
 node "$RL/scripts/onboard.mjs" scan <科研项目目录>         # 接入已有项目：只读扫描，列出对照清单
 node "$RL/scripts/onboard.mjs" write <科研项目目录>        # 他确认后：只新建 research.json 和 understanding.md
 node "$RL/scripts/vl.mjs" open     <科研项目目录> <阶段>     # 建好或打开该阶段的可视化学习项目（开发中）
