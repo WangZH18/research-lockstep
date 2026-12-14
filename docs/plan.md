@@ -1,0 +1,32 @@
+# 开发计划与分工
+
+目标：先打通一条主路径（接入一个已有项目 → 理论文档逐步可视化讲解 → 复述 → 闸门 → 允许写代码），再补齐其余阶段。
+
+## 工作包
+
+每个工作包可以由一个独立线程并行推进。「依赖」列出必须先完成的包。
+
+| 编号 | 工作包 | 仓库 | 内容 | 依赖 | 验收 |
+| --- | --- | --- | --- | --- | --- |
+| W1 | vibe-learning fork：Windows | 新仓库 vibe-learning（fork） | 以 Tasihi89 原版为基础，移植 chimestone 的 Windows 提交并注明出处；数据目录可设在任意盘 | 无 | Windows 上安装、打开、问答、复述都能用；数据不在 C 盘 |
+| W2 | vibe-learning fork：Codex 后端 | 同上 | `startAgent()` 支持 codex；自动检测 claude / codex，`settings.json` 的 `backend` 可指定；实测权限、流式输出、网页搜索 | W1 | 只装 Codex 的电脑上能问答、能复述；权限差异写进 README |
+| W3 | 闸门与模板 | research-lockstep | `gate.mjs`（已有初版）补测试；`stale` 按步骤内容比对；模板定稿 | 无 | `node --test` 通过 |
+| W4 | vibe-learning 对接脚本 | research-lockstep | `scripts/vl.mjs`：找数据目录、为某阶段建或打开学习项目（写 topic.json）、读复述记录 | W1 | 能为示例项目建出学习项目并在页面打开；能列出复述 |
+| W5 | 阶段 0 与接入模式 | research-lockstep | 新建与接入两种流程实测；research.json 字段定稿 | W3 | 示例项目能接入，原文件不变 |
+| W6 | 阶段 3 主路径 | research-lockstep | 理论文档拆步、逐步讲解、复述判定、确认、闸门，整条跑通 | W4、W5 | 示例项目一节推导从「未学」走到「懂了」，之后 gate 放行 |
+| W7 | 其余阶段 | research-lockstep | 阶段 1、2、4、5、6 的说明细化与实测 | W6 | 各阶段在示例项目上走一遍 |
+| W8 | 安装 | research-lockstep | `scripts/install.mjs`：询问安装位置（不默认 C 盘）、下载两个仓库、设 `VIBE_LEARNING_HOME`、在 `.claude/skills` 和 `.agents/skills` 建目录链接 | W1、W4 | Windows 一条命令装好；Claude Code 和 Codex 都能识别 skill |
+| W9 | 示例项目与 README 展示 | research-lockstep | 公开的简单示例科研项目；README 截图、演示视频 | W6 | README 有真实截图和演示 |
+
+## 顺序
+
+1. 第一批并行：W1、W3。
+2. 第二批：W2、W4、W5。
+3. 第三批：W6（主路径），然后 W7、W8。
+4. 最后：W9，自用两到四周后再公开仓库。
+
+## 约定
+
+- 提交和 PR 不加 AI 署名，除非仓库所有者明确要求。
+- 学习者的私有科研项目内容不进入本仓库、README 或演示素材。
+- 只写 Claude Code 和 Codex 都能执行的通用指令；辅助脚本用 Node 18+，不用 bash 或 PowerShell 专有语法。

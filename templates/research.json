@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "",
+  "idea": "",
+  "stage": 0,
+  "mode": "new",
+  "stages": {
+    "0": "todo", "1": "todo", "2": "todo", "3": "todo", "4": "todo", "5": "todo", "6": "todo"
+  },
+  "paths": {
+    "references": "references",
+    "literature": "literature",
+    "theory": "theory/theory.md",
+    "src": "src",
+    "experiments": "experiments",
+    "paper": "paper"
+  },
+  "theoryFinal": false,
+  "vibeLearning": {
+    "home": "",
+    "projects": {}
+  }
+}
