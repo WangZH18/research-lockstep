@@ -12,7 +12,7 @@
 | W2 | vibe-learning fork：Codex 后端 | 同上 | `startAgent()` 支持 codex；自动检测 claude / codex，`settings.json` 的 `backend` 可指定；实测权限、流式输出、网页搜索 | W1 | 只装 Codex 的电脑上能问答、能复述；权限差异写进 README |
 | W3 | 闸门与模板 | research-lockstep | `gate.mjs` 初版和 5 个测试已完成；`stale` 按步骤内容比对；模板定稿 | 无 | `node --test` 通过 |
 | W4 | vibe-learning 对接脚本 | research-lockstep | `scripts/vl.mjs`：找数据目录、为某阶段建或打开学习项目（写 topic.json）、读复述记录 | W1 | 能为示例项目建出学习项目并在页面打开；能列出复述 |
-| W5 | 阶段 0 与接入模式 | research-lockstep | 新建与接入两种流程实测；research.json 字段定稿 | W3 | 示例项目能接入，原文件不变 |
+| W5 | 阶段 0 与接入模式 | research-lockstep | 进度：示例项目 `examples/linreg-halfway`、接入脚本 `scripts/onboard.mjs`（scan / write）和 5 个测试已完成，stages/0-init.md 已按脚本改写。剩余：新建模式的脚本化、在 Windows 中文路径上实测、research.json 字段定稿 | W3 | 示例项目能接入，原文件不变 |
 | W6 | 阶段 3 主路径 | research-lockstep | 理论文档拆步、逐步讲解、复述判定、确认、闸门，整条跑通 | W4、W5 | 示例项目一节推导从「未学」走到「懂了」，之后 gate 放行 |
 | W7 | 其余阶段 | research-lockstep | 阶段 1、2、4、5、6 的说明细化与实测 | W6 | 各阶段在示例项目上走一遍 |
 | W8 | 安装 | research-lockstep | `scripts/install.mjs`：询问安装位置（不默认 C 盘）、下载两个仓库、设 `VIBE_LEARNING_HOME`、在 `.claude/skills` 和 `.agents/skills` 建目录链接 | W1、W4 | Windows 一条命令装好；Claude Code 和 Codex 都能识别 skill |
