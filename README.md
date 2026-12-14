@@ -38,15 +38,23 @@
 
 **一步一图，边讲边画。** 有先后的事分几页翻，每页只出一个变化，讲它的话就写在图旁边；翻到最后，整张图连起来。
 
-| 一步步翻 | 翻到最后 |
-| --- | --- |
-| ![一步步翻的图](docs/images/step.png) | ![整张图连起来](docs/images/answer.png) |
+*一步步翻*
+
+![一步步翻的图](docs/images/step.png)
+
+*翻到最后*
+
+![整张图连起来](docs/images/answer.png)
 
 **原文和代码就在旁边。** 右侧栏直接看论文 PDF，也能看项目里的代码和笔记，对照着学。
 
-| 论文原文 | 代码文件 |
-| --- | --- |
-| ![论文 PDF 侧栏](docs/images/paper-sidebar.png) | ![代码侧栏](docs/images/code-sidebar.png) |
+*论文原文*
+
+![论文 PDF 侧栏](docs/images/paper-sidebar.png)
+
+*代码文件*
+
+![代码侧栏](docs/images/code-sidebar.png)
 
 **快 / 深入两档。** 追问、换个说法用「快」；难的推导用「深入」，多想一会儿、现场查资料。
 
