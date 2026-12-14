@@ -1,0 +1,10 @@
+{
+  "name": "research-lockstep",
+  "version": "0.0.1",
+  "description": "懂了再走：AI 辅助科研 + 可视化理解闸门（Claude Code / Codex skill）",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=18" }
+}

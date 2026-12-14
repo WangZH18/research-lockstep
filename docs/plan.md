@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | W1 | vibe-learning fork：Windows | 新仓库 vibe-learning（fork） | 以 Tasihi89 原版为基础，移植 chimestone 的 Windows 提交并注明出处；数据目录可设在任意盘 | 无 | Windows 上安装、打开、问答、复述都能用；数据不在 C 盘 |
 | W2 | vibe-learning fork：Codex 后端 | 同上 | `startAgent()` 支持 codex；自动检测 claude / codex，`settings.json` 的 `backend` 可指定；实测权限、流式输出、网页搜索 | W1 | 只装 Codex 的电脑上能问答、能复述；权限差异写进 README |
-| W3 | 闸门与模板 | research-lockstep | `gate.mjs`（已有初版）补测试；`stale` 按步骤内容比对；模板定稿 | 无 | `node --test` 通过 |
+| W3 | 闸门与模板 | research-lockstep | `gate.mjs` 初版和 5 个测试已完成；`stale` 按步骤内容比对；模板定稿 | 无 | `node --test` 通过 |
 | W4 | vibe-learning 对接脚本 | research-lockstep | `scripts/vl.mjs`：找数据目录、为某阶段建或打开学习项目（写 topic.json）、读复述记录 | W1 | 能为示例项目建出学习项目并在页面打开；能列出复述 |
 | W5 | 阶段 0 与接入模式 | research-lockstep | 新建与接入两种流程实测；research.json 字段定稿 | W3 | 示例项目能接入，原文件不变 |
 | W6 | 阶段 3 主路径 | research-lockstep | 理论文档拆步、逐步讲解、复述判定、确认、闸门，整条跑通 | W4、W5 | 示例项目一节推导从「未学」走到「懂了」，之后 gate 放行 |
