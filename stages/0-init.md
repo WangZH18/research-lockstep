@@ -5,7 +5,7 @@
 ## 新项目
 
 1. 问清方向或创新点，一两句话即可。
-2. 问他学习记录存在哪（vibe-learning 的数据目录）。Windows 上建议 `D:\VibeLearning\data`，**不要默认放 C 盘**。
+2. 先运行 `node "$RL/scripts/vl.mjs" home` 看学习记录存在哪（vibe-learning 的数据目录）：装好了 vibe-learning 的，它会从安装时记下的位置找到，跟他确认一句就行。找不到再问他，Windows 上建议 `D:\VibeLearning\data`，**不要默认放 C 盘**。
 3. 运行 `node "$RL/scripts/init.mjs" <项目目录> --name <项目名> --idea "<一句话方向>" --vl-home <学习记录目录>`。它建好 `references/`、`literature/`、`theory/`、`src/`、`experiments/`、`paper/`，以及 `research.json`、`understanding.md`、`references/papers.md`、`theory/theory.md`。已有 `research.json` 或 `understanding.md` 时拒绝（说明是已有项目，改用接入模式），同名文件不覆盖。
 4. 用 vibe-learning 打开「项目总览」学习项目，讲一遍整个流程。本阶段没有闸门。
 

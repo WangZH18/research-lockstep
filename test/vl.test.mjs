@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { resolveHome, checkTopic } from '../scripts/vl.mjs';
+import { resolveHome, resolveApp, checkTopic } from '../scripts/vl.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const vl = path.join(here, '..', 'scripts', 'vl.mjs');
@@ -32,9 +32,44 @@ const run = (env, ...args) => spawnSync(process.execPath, [vl, ...args], {
 const research = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'research.json'), 'utf8'));
 
 test('Windows 上没配置数据目录时报错，不默认 C 盘', () => {
-  assert.throws(() => resolveHome({}, {}, 'win32'), /VIBE_LEARNING_HOME/);
+  assert.throws(() => resolveHome({}, {}, 'win32', path.join(os.tmpdir(), 'rl-没有这个主目录')), /VIBE_LEARNING_HOME/);
   assert.equal(resolveHome({ vibeLearning: { home: 'D:\\VL' } }, {}, 'win32').from, 'research.json 的 vibeLearning.home');
   assert.match(resolveHome({}, { VIBE_LEARNING_HOME: '/x/y' }, 'win32').from, /环境变量/);
+});
+
+test('从装好的 vibe-learning 找程序和数据目录（skill 里的 app-dir.txt、程序里的 data-home.txt）', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-vl-app-'));
+  try {
+    const userHome = path.join(base, '主目录');
+    const app = path.join(base, 'D盘', 'VibeLearning', '程序 app');
+    const data = path.join(base, 'D盘', 'VibeLearning', 'data');
+    fs.mkdirSync(app, { recursive: true });
+    fs.writeFileSync(path.join(app, 'serve.mjs'), '');
+    // 没装：Windows 上报错，不猜 C 盘
+    assert.equal(resolveApp({}, {}, userHome), '');
+    assert.throws(() => resolveHome({}, {}, 'win32', userHome), /VIBE_LEARNING_HOME/);
+    // 装好了：Codex 的 skill 里写着程序在哪，程序里写着数据目录（PowerShell 写的带 BOM、CRLF）
+    const skill = path.join(userHome, '.agents', 'skills', 'vibe-learning');
+    fs.mkdirSync(skill, { recursive: true });
+    fs.writeFileSync(path.join(skill, 'app-dir.txt'), app + '\n');
+    fs.writeFileSync(path.join(app, 'data-home.txt'), '\ufeff' + data + '\r\n');
+    assert.equal(resolveApp({}, {}, userHome), app);
+    const r = resolveHome({}, {}, 'win32', userHome);
+    assert.equal(r.home, data);
+    assert.match(r.from, /安装时选的/);
+    // 明写的优先
+    assert.equal(resolveApp({ vibeLearning: { app: '/elsewhere' } }, {}, userHome), path.resolve('/elsewhere'));
+    assert.equal(resolveHome({ vibeLearning: { home: '/d' } }, {}, 'win32', userHome).home, path.resolve('/d'));
+    // Mac：程序本身装在 ~/.claude/skills/vibe-learning
+    fs.rmSync(skill, { recursive: true });
+    const mac = path.join(userHome, '.claude', 'skills', 'vibe-learning');
+    fs.mkdirSync(mac, { recursive: true });
+    fs.writeFileSync(path.join(mac, 'serve.mjs'), '');
+    assert.equal(resolveApp({}, {}, userHome), mac);
+    assert.equal(resolveHome({}, {}, 'darwin', userHome).from, 'vibe-learning 默认位置');
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
 });
 
 test('open 建出 vibe-learning 能读的 topic.json，并记进 research.json', () => {

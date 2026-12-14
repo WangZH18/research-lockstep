@@ -36,3 +36,4 @@
 - 提交和 PR 不加 AI 署名，除非仓库所有者明确要求。
 - 学习者的私有科研项目内容不进入本仓库、README 或演示素材。
 - 只写 Claude Code 和 Codex 都能执行的通用指令；辅助脚本用 Node 18+，不用 bash 或 PowerShell 专有语法。
+- W4 补充（2026-12-14）：vibe-learning 安装时会登记 skill（`~/.agents/skills/vibe-learning/app-dir.txt` 写着程序在哪，见 fork 的 PR #3）。`vl.mjs` 据此自动找程序目录（`--launch` 不用再配），再从程序的 `data-home.txt` 找数据目录。顺序：环境变量 > `research.json` > 装好的 vibe-learning > Mac/Linux 默认；Windows 上仍不猜 C 盘。
