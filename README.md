@@ -6,6 +6,8 @@
 
 **AI 可以全程帮你做科研，但每一步都不能跑在你的理解前面。**
 
+中文 | [English](README.en.md)
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-supported-8A63D2)
 ![Codex](https://img.shields.io/badge/Codex-supported-10A37F)
