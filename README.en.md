@@ -60,7 +60,9 @@ Students who are just starting to do research now lean on AI to derive formulas 
 
 ![Code sidebar](docs/images/code-sidebar.png)
 
-**Two modes: fast and deep.** Use "fast" for follow-ups and rephrasings; use "deep" for hard derivations, where it thinks longer and searches the web live.
+**Two modes: fast and deep (with Codex).** Use "fast" for follow-ups and rephrasings; use "deep" for hard derivations, where it thinks longer and searches the web live.
+
+**Walking away doesn't cut it off, and deletions can be undone.** Switch away or close the page mid-answer and it still finishes; deleted learning projects go to a trash first and are only cleared after 30 days.
 
 ![Fast and deep](docs/images/fast-deep.png)
 
@@ -77,9 +79,28 @@ Students who are just starting to do research now lean on AI to derive formulas 
 
 Every stage has an **output** produced in Claude Code / Codex, a **visual explanation** viewed in vibe-learning, and a **gate** before the next stage. You can go back to an earlier stage; anything changed is marked "to be confirmed" and needs to be retold again.
 
-## Quick start
+## Install
 
-Requires Node.js 18+ and Claude Code or Codex (either one is enough).
+Requires Node.js 18+ and Claude Code or Codex (either one is enough). Works on Windows and Mac.
+
+1. **Install vibe-learning-research first** (the step-by-step pictures and the retelling live there): follow [its README](https://github.com/WangZH18/vibe-learning-research/blob/main/README.en.md#install). On Windows, it's ready when double-clicking "Vibe Learning" opens the home page.
+2. **Then install research-lockstep**: put this repository into your skills folder, keeping the folder name `research-lockstep`.
+   - Codex: `~/.agents/skills/research-lockstep` (on Windows `C:\Users\<you>\.agents\skills\research-lockstep`)
+   - Claude Code: `~/.claude/skills/research-lockstep`
+
+   ```bash
+   git clone https://github.com/WangZH18/research-lockstep.git ~/.agents/skills/research-lockstep
+   ```
+
+   Without git, click the green **Code → Download ZIP** on this page, unzip it, rename `research-lockstep-main` to `research-lockstep` and put it there.
+3. **Start**: open a new Codex or Claude Code conversation and say "use research-lockstep to start a research project", or, inside a half-finished project folder, "use research-lockstep to onboard my project". It finds the installed vibe-learning and where learning records are kept by itself.
+4. **Update**: run `git pull` in the `research-lockstep` folder, or download the ZIP again and overwrite. For updating vibe-learning, see its own README (on Windows, double-click "更新 Vibe Learning").
+
+A one-click installer for both is in progress.
+
+## Try the example first
+
+You can see how it works before putting it in the skills folder:
 
 ```bash
 git clone https://github.com/WangZH18/research-lockstep.git
@@ -90,7 +111,11 @@ npm test                                                     # run the tests
 node scripts/onboard.mjs scan examples/throw-angle-halfway   # read-only scan: see what it recognises
 ```
 
-Put this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex), then say "use research-lockstep to start a research project" or "onboard my project" in the chat. Visual explanations need [vibe-learning-research (a fork of vibe-learning)](https://github.com/WangZH18/vibe-learning-research) installed separately. A one-click installer is in progress.
+## Privacy and data
+
+- **Your research files stay in your own project folder.** Onboarding an existing project is a read-only scan; after you confirm, it only creates two files, `research.json` (progress) and `understanding.md` (understanding tracker), and never moves or changes your existing files.
+- **Learning records** (each step's explanation, follow-ups, retellings) are stored in vibe-learning's data folder, only on your computer: on Windows, the folder you chose when installing vibe-learning; on Mac, `~/.vibe-learning/`. Run `node scripts/vl.mjs home <project folder>` to see where.
+- Questions use your own Claude Code or Codex login and quota. The two tools themselves send your content nowhere else; while explaining, the AI searches the web as usual.
 
 ## Common commands
 
