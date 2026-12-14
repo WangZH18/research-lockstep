@@ -1,4 +1,4 @@
-> **致谢与声明：本项目的可视化讲解部分基于 [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning)（原作者 Tasihi89，MIT 协议）。Windows 适配移植自 [chimestone/vibe-learning](https://github.com/chimestone/vibe-learning)。我们使用的 fork 是 [WangZH18/vibe-learning](https://github.com/WangZH18/vibe-learning)，出处和改动见其 FORK.md。感谢原作者的开源工作。**
+> **致谢与声明：本项目的可视化讲解部分基于 [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning)（原作者 Tasihi89，MIT 协议）。Windows 适配移植自 [chimestone/vibe-learning](https://github.com/chimestone/vibe-learning)。我们使用的 fork 是 [WangZH18/vibe-learning-research](https://github.com/WangZH18/vibe-learning-research)，出处和改动见其 FORK.md。感谢原作者的开源工作。**
 
 <div align="center">
 
@@ -64,7 +64,7 @@
 
 **复述闸门。** 用自己的话讲一遍，AI 把你的理解画出来，和正确的版本对比，标出讲错和漏掉的地方。通过并经你本人确认，这一步才算「懂了」。
 
-> 以上截图来自 [vibe-learning（fork）](https://github.com/WangZH18/vibe-learning)，示例内容是一篇已公开发表的论文。
+> 以上截图来自 [vibe-learning-research（vibe-learning 的 fork）](https://github.com/WangZH18/vibe-learning-research)，示例内容是一篇已公开发表的论文。
 
 ## 完整的科研流程
 
@@ -88,7 +88,7 @@ npm test                                                     # 跑一遍测试
 node scripts/onboard.mjs scan examples/throw-angle-halfway   # 只读扫描，看看它认出了什么
 ```
 
-把这个文件夹放进 `~/.claude/skills/`（Claude Code）或 `~/.agents/skills/`（Codex）后，在对话里说「用 research-lockstep 开始一个科研项目」或「接入我的项目」即可。可视化讲解需要另外安装 [vibe-learning（fork）](https://github.com/WangZH18/vibe-learning)。一键安装脚本正在开发中。
+把这个文件夹放进 `~/.claude/skills/`（Claude Code）或 `~/.agents/skills/`（Codex）后，在对话里说「用 research-lockstep 开始一个科研项目」或「接入我的项目」即可。可视化讲解需要另外安装 [vibe-learning-research（vibe-learning 的 fork）](https://github.com/WangZH18/vibe-learning-research)。一键安装脚本正在开发中。
 
 ## 常用命令
 

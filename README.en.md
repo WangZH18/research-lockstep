@@ -1,4 +1,4 @@
-> **Credits and notice: the visual-explanation part of this project is built on [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning) (original author Tasihi89, MIT License). Windows support is ported from [chimestone/vibe-learning](https://github.com/chimestone/vibe-learning). The fork we use is [WangZH18/vibe-learning](https://github.com/WangZH18/vibe-learning); see its FORK.md for provenance and changes. Many thanks to the original author for their open-source work.**
+> **Credits and notice: the visual-explanation part of this project is built on [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning) (original author Tasihi89, MIT License). Windows support is ported from [chimestone/vibe-learning](https://github.com/chimestone/vibe-learning). The fork we use is [WangZH18/vibe-learning-research](https://github.com/WangZH18/vibe-learning-research); see its FORK.md for provenance and changes. Many thanks to the original author for their open-source work.**
 
 <div align="center">
 
@@ -66,7 +66,7 @@ Students who are just starting to do research now lean on AI to derive formulas 
 
 **The retell gate.** Explain it in your own words; the AI draws your understanding, compares it with the correct version, and marks what you got wrong or left out. The step only counts as "understood" after it passes and you confirm it.
 
-> Screenshots are from [vibe-learning (fork)](https://github.com/WangZH18/vibe-learning); the example content is a published paper.
+> Screenshots are from [vibe-learning-research (a fork of vibe-learning)](https://github.com/WangZH18/vibe-learning-research); the example content is a published paper.
 
 ## The full research workflow
 
@@ -90,7 +90,7 @@ npm test                                                     # run the tests
 node scripts/onboard.mjs scan examples/throw-angle-halfway   # read-only scan: see what it recognises
 ```
 
-Put this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex), then say "use research-lockstep to start a research project" or "onboard my project" in the chat. Visual explanations need [vibe-learning (fork)](https://github.com/WangZH18/vibe-learning) installed separately. A one-click installer is in progress.
+Put this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex), then say "use research-lockstep to start a research project" or "onboard my project" in the chat. Visual explanations need [vibe-learning-research (a fork of vibe-learning)](https://github.com/WangZH18/vibe-learning-research) installed separately. A one-click installer is in progress.
 
 ## Common commands
 

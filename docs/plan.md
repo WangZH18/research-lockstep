@@ -21,7 +21,7 @@
 ## 进度
 
 - W4（2026-12-14）：`scripts/vl.mjs` 的 `home`、`open`、`retells` 已实现，`test/vl.test.mjs` 7 个用例通过；按上游 Tasihi89 的 `schema.md`（topic.json schema 2）写，已用上游 `serve.mjs` 实测能列出并打开建出的学习项目。待做：W1 fork 完成后在 Windows 上实测（数据目录、`--launch`、中文路径）；chimestone 版默认数据目录 `<安装目录>/data` 是否需要自动识别；阶段 3 说明里写明用 `retells` 判定复述的步骤（W6）。
-- W1（2026-12-14）：fork 已建，[WangZH18/vibe-learning](https://github.com/WangZH18/vibe-learning)（私有）。上游历史保留；chimestone 的 Windows 提交已移植并注明出处；数据目录改为 `VIBE_LEARNING_HOME` > 程序目录 `data-home.txt` > `~/.vibe-learning/`，`install.ps1` 安装时问一次、默认不放 C 盘。**剩下：在真 Windows 上按 fork 的 `FORK.md` 验收。** W4、W8 读数据目录时也要认 `data-home.txt`。
+- W1（2026-12-14）：fork 已建，[WangZH18/vibe-learning-research](https://github.com/WangZH18/vibe-learning-research)（原名 vibe-learning，2026-12-14 改名，以免和原版同名）。上游历史保留；chimestone 的 Windows 提交已移植并注明出处；数据目录改为 `VIBE_LEARNING_HOME` > 程序目录 `data-home.txt` > `~/.vibe-learning/`，`install.ps1` 安装时问一次、默认不放 C 盘。**剩下：在真 Windows 上按 fork 的 `FORK.md` 验收。** W4、W8 读数据目录时也要认 `data-home.txt`。
 - 导入资料（2026-12-14）：fork 的首页可以带上文件夹（只记路径）或文件（PDF、笔记、代码）开项目，PDF 转成文字给 Codex 读，开题先读资料、写项目地图；公式用 KaTeX 按论文样式排、编号靠右。见 fork 的 PR 1，待在 Windows 上用真论文验收。vl.mjs 建的项目只要 `sources` 里写了文件夹，打开学习页时也会自动转其中的 PDF。
 - W2 提示：上游 Tasihi89/vibe-learning 有 `codex` 分支（1.1.0-codex），开工前先看。
 
