@@ -13,9 +13,12 @@
 //   --starters <文件>     起步问题，一行一个；不给就取本阶段还没「懂了」的讲解单元
 //   --launch              顺便启动 vibe-learning 并在浏览器打开（需要知道它装在哪，见下）
 //
+// vibe-learning 程序目录：环境变量 VIBE_LEARNING_APP → research.json 的 vibeLearning.app
+//   → 装好的 vibe-learning skill 里的 app-dir.txt（~/.agents/skills/vibe-learning/ 或 ~/.claude/skills/vibe-learning/，
+//     安装时写的）→ Mac 上 ~/.claude/skills/vibe-learning 本身就是程序。
 // 数据目录按顺序找：环境变量 VIBE_LEARNING_HOME → research.json 的 vibeLearning.home
+//   → 程序目录的 data-home.txt（vibe-learning 安装时写的）
 //   → 非 Windows 上用 vibe-learning 原版的默认 ~/.vibe-learning。Windows 上不猜，找不到就报错，避免写进 C 盘。
-// vibe-learning 程序目录（--launch 用）：环境变量 VIBE_LEARNING_APP → research.json 的 vibeLearning.app。
 //
 // 退出码：0 成功，1 没找到（学习项目或复述），2 用法、配置或文件错误。
 
@@ -69,14 +72,34 @@ export function loadResearch(dir) {
 
 const expand = (p) => p.replace(/^~(?=[\\/]|$)/, os.homedir());
 
-// 数据目录。platform 可注入，方便测试 Windows 的行为
-export function resolveHome(cfg, env = process.env, platform = process.platform) {
+// vibe-learning 程序目录；找不到返回 ''。userHome 可注入，方便测试
+export function resolveApp(cfg, env = process.env, userHome = os.homedir()) {
+  const given = env.VIBE_LEARNING_APP || cfg?.vibeLearning?.app;
+  if (given) return path.resolve(expand(given));
+  for (const tool of ['.agents', '.claude']) {
+    const skill = path.join(userHome, tool, 'skills', 'vibe-learning');
+    const line = firstLine(path.join(skill, 'app-dir.txt'));
+    if (line && path.isAbsolute(line) && fs.existsSync(path.join(line, 'serve.mjs'))) return line;
+    if (fs.existsSync(path.join(skill, 'serve.mjs'))) return skill;
+  }
+  return '';
+}
+
+function firstLine(file) {
+  try { return fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map((x) => x.trim()).find(Boolean) || ''; } catch { return ''; }
+}
+
+// 数据目录。platform、userHome 可注入，方便测试
+export function resolveHome(cfg, env = process.env, platform = process.platform, userHome = os.homedir()) {
   const fromEnv = env.VIBE_LEARNING_HOME || env.VISUAL_LEARNING_HOME;
   if (fromEnv) return { home: path.resolve(expand(fromEnv)), from: '环境变量 VIBE_LEARNING_HOME' };
   const fromCfg = cfg?.vibeLearning?.home;
   if (fromCfg) return { home: path.resolve(expand(fromCfg)), from: 'research.json 的 vibeLearning.home' };
+  const app = resolveApp(cfg, env, userHome);
+  const fromApp = app && firstLine(path.join(app, 'data-home.txt'));
+  if (fromApp && path.isAbsolute(fromApp)) return { home: fromApp, from: `vibe-learning 安装时选的（${path.join(app, 'data-home.txt')}）` };
   if (platform !== 'win32') return { home: path.join(os.homedir(), '.vibe-learning'), from: 'vibe-learning 默认位置' };
-  die('不知道 vibe-learning 的数据目录在哪。请设置环境变量 VIBE_LEARNING_HOME，或在 research.json 的 vibeLearning.home 里写上（例如 D:\\VibeLearning\\data）。不要放 C 盘。');
+  die('不知道 vibe-learning 的数据目录在哪。先装好 vibe-learning（它会记下数据目录），或设置环境变量 VIBE_LEARNING_HOME，或在 research.json 的 vibeLearning.home 里写上（例如 D:\\VibeLearning\\data）。不要放 C 盘。');
 }
 
 function stageKey(stage) {
@@ -211,7 +234,7 @@ export function cmdOpen(dir, stage, opts = {}, env = process.env) {
     cfg.vibeLearning.projects[k] = slug;
     writeJson(rfile, cfg);
   }
-  return { slug, home, created: !old, url: `http://127.0.0.1:${PORT}/${slug}/`, warnings, app: env.VIBE_LEARNING_APP || cfg.vibeLearning.app || '' };
+  return { slug, home, created: !old, url: `http://127.0.0.1:${PORT}/${slug}/`, warnings, app: resolveApp(cfg, env) };
 }
 
 const blockText = (blocks) => (Array.isArray(blocks) ? blocks : [])
@@ -293,7 +316,7 @@ function main(argv) {
     const r = cmdOpen(dir, stage, opts);
     for (const w of r.warnings) console.warn('注意：' + w);
     let note = '';
-    if (opts.launch) note = r.app ? launch(r.app, r.slug) : '不知道 vibe-learning 装在哪：设置环境变量 VIBE_LEARNING_APP，或写进 research.json 的 vibeLearning.app。';
+    if (opts.launch) note = r.app ? launch(r.app, r.slug) : '不知道 vibe-learning 装在哪：先装好 vibe-learning（安装时会登记 skill、记下位置），或设置环境变量 VIBE_LEARNING_APP，或写进 research.json 的 vibeLearning.app。';
     if (opts.json) return console.log(JSON.stringify({ ...r, note }, null, 2));
     console.log(`${r.created ? '建好' : '更新'}了阶段 ${stageKey(stage)} 的学习项目 ${r.slug}：${path.join(r.home, r.slug)}`);
     console.log(`页面：${r.url}（vibe-learning 没开的话，在它的目录里运行 node serve.mjs ${r.slug}）`);
