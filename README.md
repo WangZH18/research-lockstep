@@ -81,7 +81,7 @@
 
 需要 Node.js 18 或以上，以及 Claude Code 或 Codex（装一个就行）。Windows、Mac 都能用。
 
-1. **先装 vibe-learning-research**（一步一图的讲解和复述都在它里面）：照 [它的 README](https://github.com/WangZH18/vibe-learning-research#安装) 装好。Windows 上双击「Vibe Learning」能打开首页就行。
+1. **先装 vibe-learning-research**（一步一图的讲解和复述都在它里面）：照 [它的 README](https://github.com/WangZH18/vibe-learning-research#安装) 装好。用 Codex 的，安装命令加 `-Backend codex`，详见它的「[用 Codex](https://github.com/WangZH18/vibe-learning-research#用-codex)」一节。Windows 上双击「Vibe Learning」能打开首页就行。
 2. **再装 research-lockstep**：把本仓库放进 skill 文件夹，文件夹名保持 `research-lockstep`。
    - Codex：`~/.agents/skills/research-lockstep`（Windows 上是 `C:\Users\<你>\.agents\skills\research-lockstep`）
    - Claude Code：`~/.claude/skills/research-lockstep`
@@ -91,7 +91,7 @@
    ```
 
    不用 git 的话，点本页绿色的 **Code → Download ZIP**，解压后把 `research-lockstep-main` 改名为 `research-lockstep` 放进去。
-3. **开始用**：新开一个 Codex 或 Claude Code 对话，说「用 research-lockstep 开始一个科研项目」，或者在你做了一半的项目文件夹里说「用 research-lockstep 接入我的项目」。它会自己找到装好的 vibe-learning 和学习记录放在哪。
+3. **开始用**：新开一个 Codex 或 Claude Code 对话，说「用 research-lockstep 开始一个科研项目」（Codex 里也可以打 `$research-lockstep`），或者在你做了一半的项目文件夹里说「用 research-lockstep 接入我的项目」。它会自己找到装好的 vibe-learning 和学习记录放在哪。
 4. **更新**：在 `research-lockstep` 文件夹里 `git pull`，或者重新下载 ZIP 覆盖。vibe-learning 的更新见它自己的 README（Windows 双击「更新 Vibe Learning」）。
 
 一键安装两样的脚本还在开发中。

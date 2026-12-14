@@ -83,7 +83,7 @@ Every stage has an **output** produced in Claude Code / Codex, a **visual explan
 
 Requires Node.js 18+ and Claude Code or Codex (either one is enough). Works on Windows and Mac.
 
-1. **Install vibe-learning-research first** (the step-by-step pictures and the retelling live there): follow [its README](https://github.com/WangZH18/vibe-learning-research/blob/main/README.en.md#install). On Windows, it's ready when double-clicking "Vibe Learning" opens the home page.
+1. **Install vibe-learning-research first** (the step-by-step pictures and the retelling live there): follow [its README](https://github.com/WangZH18/vibe-learning-research/blob/main/README.en.md#install). If you use Codex, add `-Backend codex` to its install command; see its "[Using Codex](https://github.com/WangZH18/vibe-learning-research/blob/main/README.en.md#using-codex)" section. On Windows, it's ready when double-clicking "Vibe Learning" opens the home page.
 2. **Then install research-lockstep**: put this repository into your skills folder, keeping the folder name `research-lockstep`.
    - Codex: `~/.agents/skills/research-lockstep` (on Windows `C:\Users\<you>\.agents\skills\research-lockstep`)
    - Claude Code: `~/.claude/skills/research-lockstep`
@@ -93,7 +93,7 @@ Requires Node.js 18+ and Claude Code or Codex (either one is enough). Works on W
    ```
 
    Without git, click the green **Code → Download ZIP** on this page, unzip it, rename `research-lockstep-main` to `research-lockstep` and put it there.
-3. **Start**: open a new Codex or Claude Code conversation and say "use research-lockstep to start a research project", or, inside a half-finished project folder, "use research-lockstep to onboard my project". It finds the installed vibe-learning and where learning records are kept by itself.
+3. **Start**: open a new Codex or Claude Code conversation and say "use research-lockstep to start a research project" (in Codex you can also type `$research-lockstep`), or, inside a half-finished project folder, "use research-lockstep to onboard my project". It finds the installed vibe-learning and where learning records are kept by itself.
 4. **Update**: run `git pull` in the `research-lockstep` folder, or download the ZIP again and overwrite. For updating vibe-learning, see its own README (on Windows, double-click "更新 Vibe Learning").
 
 A one-click installer for both is in progress.
