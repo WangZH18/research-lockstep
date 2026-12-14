@@ -18,6 +18,10 @@
 | W8 | 安装 | research-lockstep | `scripts/install.mjs`：询问安装位置（不默认 C 盘）、下载两个仓库、设 `VIBE_LEARNING_HOME`、在 `.claude/skills` 和 `.agents/skills` 建目录链接 | W1、W4 | Windows 一条命令装好；Claude Code 和 Codex 都能识别 skill |
 | W9 | 示例项目与 README 展示 | research-lockstep | 公开的简单示例科研项目；README 截图、演示视频 | W6 | README 有真实截图和演示 |
 
+## 进度
+
+- W4（2026-12-14）：`scripts/vl.mjs` 的 `home`、`open`、`retells` 已实现，`test/vl.test.mjs` 7 个用例通过；按上游 Tasihi89 的 `schema.md`（topic.json schema 2）写，已用上游 `serve.mjs` 实测能列出并打开建出的学习项目。待做：W1 fork 完成后在 Windows 上实测（数据目录、`--launch`、中文路径）；chimestone 版默认数据目录 `<安装目录>/data` 是否需要自动识别；阶段 3 说明里写明用 `retells` 判定复述的步骤（W6）。
+
 ## 顺序
 
 1. 第一批并行：W1、W3。
