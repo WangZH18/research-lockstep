@@ -1,0 +1,4 @@
+lr=0.1 final_loss=0.0049
+lr=0.5 final_loss=0.0049
+lr=1.0 final_loss=0.0049
+备注：还没算 2/λ_max，也没试更大的学习率。
